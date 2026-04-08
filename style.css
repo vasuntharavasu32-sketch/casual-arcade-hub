@@ -1,0 +1,373 @@
+/* =========================================
+   Casual Arcade Hub — Main Stylesheet
+   ========================================= */
+
+/* Reset & Base */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.2s ease;
+}
+
+/* CSS Variables */
+:root {
+  --bg-dark: #0b0e14;
+  --surface: #11161f;
+  --surface-elevated: #1a212c;
+  --primary: #6c5ce7;
+  --primary-hover: #5b4bc4;
+  --primary-glow: rgba(108, 92, 231, 0.4);
+  --secondary: #00cec9;
+  --accent: #fdcb6e;
+  --text-main: #eef4ff;
+  --text-dim: #8e9aaf;
+  --danger: #ff7675;
+  --success: #55efc4;
+  --glass: rgba(25, 32, 45, 0.7);
+  --border-glow: rgba(108, 92, 231, 0.3);
+  --border-subtle: rgba(108, 92, 231, 0.2);
+  --border-dark: #2d3748;
+  --border-radius-card: 2rem;
+  --border-radius-btn: 3rem;
+}
+
+/* Body */
+body {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* =========================================
+   Utility: Glassmorphism Card
+   ========================================= */
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--border-radius-card);
+  box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.4);
+}
+
+/* =========================================
+   Layout
+   ========================================= */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1.5rem 2rem;
+}
+
+/* =========================================
+   Navbar
+   ========================================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  padding: 1rem 1.8rem;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #a78efa, #6c5ce7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  letter-spacing: -0.5px;
+}
+
+.auth-buttons {
+  display: flex;
+  gap: 0.8rem;
+}
+
+.user-greeting {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background: var(--surface-elevated);
+  padding: 0.3rem 1rem 0.3rem 1.2rem;
+  border-radius: var(--border-radius-btn);
+}
+
+/* =========================================
+   Buttons
+   ========================================= */
+.btn {
+  border: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: var(--border-radius-btn);
+  font-weight: 600;
+  cursor: pointer;
+  background: var(--surface-elevated);
+  color: var(--text-main);
+  font-size: 0.9rem;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: scale(0.98);
+}
+
+.btn-outline {
+  border: 1px solid var(--primary);
+  background: transparent;
+  color: var(--text-main);
+}
+
+.btn-outline:hover {
+  background: var(--border-subtle);
+}
+
+.btn-logout {
+  background: #2d3748;
+}
+
+.btn-logout:hover {
+  background: #374151;
+}
+
+/* =========================================
+   Game Grid
+   ========================================= */
+.game-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.game-card {
+  background: var(--surface-elevated);
+  border-radius: var(--border-radius-card);
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.25s, box-shadow 0.3s, border-color 0.2s;
+  border: 1px solid var(--border-glow);
+}
+
+.game-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 30px -12px rgba(0, 0, 0, 0.5);
+  border-color: var(--primary);
+}
+
+.game-img {
+  height: 180px;
+  background: linear-gradient(145deg, #1e293b, #0f172a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4rem;
+  user-select: none;
+}
+
+.game-info {
+  padding: 1.2rem;
+}
+
+.game-info h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+}
+
+.game-info p {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+/* =========================================
+   Leaderboard
+   ========================================= */
+.leaderboard-section {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+}
+
+.leaderboard-section h2 {
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+
+.leaderboard-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+  padding: 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-dark);
+  font-size: 0.95rem;
+}
+
+.leaderboard-table th {
+  color: var(--text-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+}
+
+.leaderboard-table td {
+  color: var(--text-main);
+}
+
+.leaderboard-table tbody tr:hover {
+  background: rgba(108, 92, 231, 0.05);
+}
+
+/* =========================================
+   Auth Modal
+   ========================================= */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
+}
+
+.modal.active {
+  visibility: visible;
+  opacity: 1;
+}
+
+.modal-content {
+  background: var(--surface-elevated);
+  border-radius: var(--border-radius-card);
+  max-width: 400px;
+  width: 90%;
+  padding: 2rem;
+  border: 1px solid var(--primary);
+  box-shadow: 0 30px 50px -10px rgba(0, 0, 0, 0.6);
+}
+
+.modal-content h3 {
+  font-size: 1.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.modal-content input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  margin: 0.6rem 0;
+  border-radius: var(--border-radius-btn);
+  border: 1px solid var(--border-dark);
+  background: #0f121c;
+  color: var(--text-main);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.modal-content input:focus {
+  border-color: var(--primary);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.auth-error {
+  color: var(--danger);
+  margin-top: 10px;
+  font-size: 0.82rem;
+  min-height: 1.2em;
+}
+
+/* =========================================
+   Game Frame Container
+   ========================================= */
+.game-frame-container {
+  position: fixed;
+  inset: 0;
+  background: #0a0c10;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+  transform: translateY(100%);
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1), visibility 0.3s;
+}
+
+.game-frame-container.open {
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.game-header {
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border-dark);
+}
+
+.game-header h3 {
+  font-size: 1.1rem;
+  text-transform: capitalize;
+  color: var(--text-main);
+}
+
+.game-iframe {
+  flex: 1;
+  border: none;
+  width: 100%;
+  background: #11161f;
+}
+
+/* =========================================
+   Responsive
+   ========================================= */
+@media (max-width: 760px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .navbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .auth-buttons {
+    justify-content: center;
+  }
+
+  .game-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+}

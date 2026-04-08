@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0c10">
+  <title>Casual Arcade Hub | Retro Modern Games</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+  <!-- Navbar -->
+  <div class="navbar glass-card">
+    <div class="logo"><i class="fas fa-gamepad"></i> Casual Arcade Hub</div>
+    <div id="authPanel">
+      <div class="auth-buttons" id="authButtons">
+        <button class="btn btn-outline" id="loginBtn">Login</button>
+        <button class="btn btn-primary" id="signupBtn">Sign Up</button>
+      </div>
+      <div id="userInfo" style="display: none;" class="user-greeting">
+        <span id="usernameDisplay"></span>
+        <button class="btn btn-logout" id="logoutBtn">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Grid -->
+  <div class="game-grid">
+    <div class="game-card" data-game="tictactoe">
+      <div class="game-img"><i class="fas fa-times-circle"></i> 🎮</div>
+      <div class="game-info">
+        <h3>Tic Tac Toe</h3>
+        <p>2P or vs AI • Classic duel</p>
+      </div>
+    </div>
+    <div class="game-card" data-game="snake">
+      <div class="game-img"><i class="fas fa-apple-alt"></i> 🐍</div>
+      <div class="game-info">
+        <h3>Snake</h3>
+        <p>Classic arcade • eat &amp; grow</p>
+      </div>
+    </div>
+    <div class="game-card" data-game="memory">
+      <div class="game-img"><i class="fas fa-brain"></i> 🃟</div>
+      <div class="game-info">
+        <h3>Memory Cards</h3>
+        <p>Flip &amp; match • train memory</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Leaderboard -->
+  <div class="leaderboard-section glass-card">
+    <h2><i class="fas fa-trophy"></i> Global Leaderboard</h2>
+    <div style="overflow-x: auto;">
+      <table class="leaderboard-table" id="leaderboardTable">
+        <thead>
+          <tr>
+            <th>Rank</th>
+            <th>Player</th>
+            <th>Game</th>
+            <th>Score</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboardBody">
+          <tr><td colspan="4">Loading scores...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Auth Modal -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <h3 id="modalTitle">Login</h3>
+    <input type="text" id="authUsername" placeholder="Username" autocomplete="off">
+    <input type="password" id="authPassword" placeholder="Password" autocomplete="off">
+    <div class="modal-actions">
+      <button id="modalConfirmBtn" class="btn btn-primary">Confirm</button>
+      <button id="modalCloseBtn" class="btn btn-outline">Cancel</button>
+    </div>
+    <p id="authError" class="auth-error"></p>
+  </div>
+</div>
+
+<!-- Game Frame Container -->
+<div id="gameContainer" class="game-frame-container">
+  <div class="game-header">
+    <h3 id="gameTitle">Game</h3>
+    <button id="closeGameBtn" class="btn btn-outline">
+      <i class="fas fa-times"></i> Close
+    </button>
+  </div>
+  <iframe id="gameIframe" class="game-iframe" srcdoc="" title="Game"></iframe>
+</div>
+
+<script src="js/db.js"></script>
+<script src="js/games.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
